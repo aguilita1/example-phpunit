@@ -21,7 +21,7 @@ jobs:
         with:
           version: 9.6.16
           php_version: 8.5
-          php_extensions: xdebug-3.6.0alpha1 mbstring
+          php_extensions: xdebug mbstring
           bootstrap: vendor/autoload.php
           configuration: test/phpunit.xml
           args: --coverage-text
