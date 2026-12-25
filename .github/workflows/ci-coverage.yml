@@ -17,8 +17,8 @@ jobs:
       - name: PHPUnit Tests
         uses: php-actions/phpunit@v3
         with:
-          version: 9.5.26
-          php_extensions: xdebug
+          version: 9.6.16
+          php_extensions: xdebug mbstring
           bootstrap: vendor/autoload.php
           configuration: test/phpunit.xml
           args: --coverage-text

@@ -17,6 +17,7 @@ jobs:
           TEST_NAME: Scarlett
         with:
           version: 9.6
+          php_extensions: mbstring
           php_version: 8.3
           bootstrap: vendor/autoload.php
           configuration: test/phpunit.xml

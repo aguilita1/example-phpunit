@@ -21,3 +21,4 @@ jobs:
           args: --coverage-text
           version: 8
           php_version: "7.3"
+          php_extensions: mbstring
