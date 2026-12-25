@@ -27,3 +27,13 @@ jobs:
         env:
           XDEBUG_MODE: coverage
           TEST_NAME: Scarlett
+
+      - name: Show PHP build diagnostics
+        if: always()
+        run: |
+          if [ -f output.log ]; then
+            echo "===== PHP BUILD LOG ====="
+            cat output.log
+          else
+            echo "PHP build output.log not found"
+          fi
