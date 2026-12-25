@@ -20,7 +20,7 @@ jobs:
         uses: php-actions/phpunit@v3
         with:
           version: 9.6.16
-          php_extensions: xdebug mbstring
+          php_extensions: xdebug-^3.6@alpha mbstring
           bootstrap: vendor/autoload.php
           configuration: test/phpunit.xml
           args: --coverage-text
