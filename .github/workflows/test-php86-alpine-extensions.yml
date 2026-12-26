@@ -31,7 +31,7 @@ jobs:
             chmod +x /usr/local/bin/install-php-extensions
     
             echo "Installing Xdebug and mbstring..."
-            install-php-extensions  mbstring
+            install-php-extensions xdebug mbstring
     
             echo "Verifying mbstring..."
             php -r "
