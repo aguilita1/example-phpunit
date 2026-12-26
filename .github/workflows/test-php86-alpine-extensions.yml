@@ -1,0 +1,58 @@
+name: Test PHP 8.6 Alpine Extensions
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/test-php86-alpine-extensions.yml'
+  pull_request: 
+    paths: 
+      - '.github/workflows/test-php86-alpine-extensions.yml'
+
+jobs: 
+  test-extensions: 
+    name: PHP 8.6 Alpine - Xdebug and mbstring 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test PHP 8.6 Alpine extensions
+        run: |
+          docker run --rm php:8.6-cli-alpine sh -euxc '
+            echo "PHP version:"
+            php --version
+    
+            echo "Alpine version:"
+            cat /etc/alpine-release
+    
+            echo "Downloading install-php-extensions..."
+            curl -fsSL \
+              https://github.com/mlocati/install-php-extensions/releases/latest/download/install-php-extensions \
+              -o /usr/local/bin/install-php-extensions
+    
+            chmod +x /usr/local/bin/install-php-extensions
+    
+            echo "Installing Xdebug and mbstring..."
+            install-php-extensions xdebug mbstring
+    
+            echo "Verifying mbstring..."
+            php -r "
+              if (!extension_loaded(\"mbstring\")) {
+                fwrite(STDERR, \"ERROR: mbstring is not loaded\n\");
+                exit(1);
+              }
+              echo \"mbstring: OK\n\";
+            "
+    
+            echo "Verifying Xdebug..."
+            php -r "
+              if (!extension_loaded(\"xdebug\")) {
+                fwrite(STDERR, \"ERROR: Xdebug is not loaded\n\");
+                exit(1);
+              }
+              echo \"Xdebug: OK\n\";
+            "
+    
+            echo "Installed modules:"
+            php -m
+    
+            echo "PHP 8.6 Alpine extension test completed."
+          '
