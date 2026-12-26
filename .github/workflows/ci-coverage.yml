@@ -20,7 +20,7 @@ jobs:
         uses: php-actions/phpunit@v4
         with:
           version: 9.6.16
-          php_version: 8.6
+          php_version: 8.5
           php_extensions: xdebug mbstring
           bootstrap: vendor/autoload.php
           configuration: test/phpunit.xml
